@@ -7,6 +7,7 @@ These guidelines apply to most programming languages.
     - Prefix downstream filenames, e.g. with `Sc` or `sc_` based on language preferences
     - When adding new blocks to upstream files, add a `// SC` command in the line before
     - When adding multiple functions to upstream files, group them together where possible, and add an `// SC start` in the first line of the block, and an `// SC end` line into the last line. This is only meant for 100% downstream code, don't wrap any upstream code in it. If there's already a bunch of functions group together but each having their own "// SC" comment in the line before its definition, no need to start a new SC block but just follow their example, by adding new functions the same way.
+    - If you can already tell from the function name that it's a downstream addition, do not add a SC comment that would be redundant.
 - When modifying upstream code, code style is only secondary.
     - Do not run any auto-formatting on it, keep code style as is.
     - If you need to wrap upstream code in another block level, do not do proper indention, but keep the upstream indention for the block you're wrapping.
