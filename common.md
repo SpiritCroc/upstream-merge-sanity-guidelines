@@ -17,6 +17,7 @@ These guidelines apply to most programming languages.
 - When modifying upstream code, code style is only secondary.
     - Prefer the smallest localized patch. Do not extract, rewrite, delete, or reorganize existing upstream code merely to share logic, reduce duplication, or improve style. Small downstream duplication is preferable to a larger upstream rewrite; only change existing upstream blocks when necessary for the requested behavior.
     - Do not run any auto-formatting on it, keep code style as is.
+    - Upstream code commented out with `//` immediately followed by the code (no space) records an intentional downstream override. Preserve those lines verbatim unless the requested change requires touching them.
     - If you need to wrap upstream code in another block level, do not do proper indention, but keep the upstream indention for the block you're wrapping.
       Denote your choice at the start and end in line of the additional braces you added, by commenting with `// SC wrong indention start` and `// SC wrong indention end` to make the intent clear.
     - If you need to disable code that's already in some kind of `if`-block, can just add an `false &&` to the condition.
